@@ -41,7 +41,8 @@ export class Login {
     this.isSubmitting = true;
     this.cdr.detectChanges();
 
-    const loginId = this.loginForm.value.loginId?.trim() || '';
+    const rawLoginId = this.loginForm.value.loginId ?? '';
+    const loginId = rawLoginId.trim().toLowerCase();
     const password = this.loginForm.value.password || '';
 
     const payload = loginId.includes('@')

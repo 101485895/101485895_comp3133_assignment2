@@ -6,17 +6,13 @@
           <h2 class="mb-3 text-center">Signup</h2>
           <p class="text-muted text-center mb-4">Create your account to continue.</p>
 
-          @if (errorMessage) {
-            <div class="alert alert-danger">
-              {{ errorMessage }}
-            </div>
-          }
+          <div *ngIf="errorMessage" class="alert alert-danger">
+            {{ errorMessage }}
+          </div>
 
-          @if (successMessage) {
-            <div class="alert alert-success">
-              {{ successMessage }}
-            </div>
-          }
+          <div *ngIf="successMessage" class="alert alert-success">
+            {{ successMessage }}
+          </div>
 
           <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
             <div class="mb-3">
@@ -29,17 +25,13 @@
                 placeholder="Enter a username"
               />
 
-              @if (username?.touched && username?.hasError('required')) {
-                <div class="text-danger small mt-1">
-                  Username is required.
-                </div>
-              }
+              <div *ngIf="username?.touched && username?.hasError('required')" class="text-danger small mt-1">
+                Username is required.
+              </div>
 
-              @if (username?.touched && username?.hasError('minlength')) {
-                <div class="text-danger small mt-1">
-                  Username must be at least 3 characters.
-                </div>
-              }
+              <div *ngIf="username?.touched && username?.hasError('minlength')" class="text-danger small mt-1">
+                Username must be at least 3 characters.
+              </div>
             </div>
 
             <div class="mb-3">
@@ -52,17 +44,13 @@
                 placeholder="Enter your email"
               />
 
-              @if (email?.touched && email?.hasError('required')) {
-                <div class="text-danger small mt-1">
-                  Email is required.
-                </div>
-              }
+              <div *ngIf="email?.touched && email?.hasError('required')" class="text-danger small mt-1">
+                Email is required.
+              </div>
 
-              @if (email?.touched && email?.hasError('email')) {
-                <div class="text-danger small mt-1">
-                  Enter a valid email address.
-                </div>
-              }
+              <div *ngIf="email?.touched && email?.hasError('email')" class="text-danger small mt-1">
+                Enter a valid email address.
+              </div>
             </div>
 
             <div class="mb-3">
@@ -75,17 +63,13 @@
                 placeholder="Enter your password"
               />
 
-              @if (password?.touched && password?.hasError('required')) {
-                <div class="text-danger small mt-1">
-                  Password is required.
-                </div>
-              }
+              <div *ngIf="password?.touched && password?.hasError('required')" class="text-danger small mt-1">
+                Password is required.
+              </div>
 
-              @if (password?.touched && password?.hasError('minlength')) {
-                <div class="text-danger small mt-1">
-                  Password must be at least 6 characters.
-                </div>
-              }
+              <div *ngIf="password?.touched && password?.hasError('minlength')" class="text-danger small mt-1">
+                Password must be at least 6 characters.
+              </div>
             </div>
 
             <button

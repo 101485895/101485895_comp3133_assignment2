@@ -23,6 +23,8 @@ interface LoginResponse {
 
 interface SignupResponse {
   signup: {
+    success: boolean;
+    message: string;
     user: AuthUser | null;
   };
 }
@@ -86,6 +88,8 @@ export class Auth {
     const mutation = `
       mutation Signup($username: String!, $email: String!, $password: String!) {
         signup(username: $username, email: $email, password: $password) {
+          success
+          message
           user {
             _id
             username
@@ -104,11 +108,17 @@ export class Auth {
           throw new Error(response.errors[0].message);
         }
 
-        if (!response.data?.signup?.user) {
+        const signupResult = response.data?.signup;
+
+        if (!signupResult) {
           throw new Error('Signup failed.');
         }
 
-        return response.data.signup.user;
+        if (!signupResult.success || !signupResult.user) {
+          throw new Error(signupResult.message || 'Signup failed.');
+        }
+
+        return signupResult.user;
       })
     );
   }

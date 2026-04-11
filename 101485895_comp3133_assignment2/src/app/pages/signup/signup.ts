@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -21,7 +21,8 @@ export class Signup {
   constructor(
     private fb: FormBuilder,
     private authService: Auth,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {
     this.signupForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3)]],
@@ -39,25 +40,30 @@ export class Signup {
     this.errorMessage = '';
     this.successMessage = '';
     this.isSubmitting = true;
+    this.cdr.detectChanges();
 
     const formValue = this.signupForm.getRawValue();
 
     this.authService.signup({
-      username: formValue.username ?? '',
-      email: formValue.email ?? '',
+      username: (formValue.username ?? '').trim().toLowerCase(),
+      email: (formValue.email ?? '').trim().toLowerCase(),
       password: formValue.password ?? ''
     }).subscribe({
       next: () => {
         this.isSubmitting = false;
         this.successMessage = 'Account created successfully. Redirecting to login...';
+        this.cdr.detectChanges();
 
         setTimeout(() => {
           this.router.navigate(['/login']);
         }, 1200);
       },
       error: (error) => {
+        console.error('Signup error:', error);
+
         this.errorMessage = error.message || 'Signup failed.';
         this.isSubmitting = false;
+        this.cdr.detectChanges();
       }
     });
   }
