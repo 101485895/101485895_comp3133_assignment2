@@ -1,0 +1,95 @@
+# COMP3133 – Assignment 2
+
+## Overview
+
+This project is the **frontend application** for COMP3133 Assignment 2.
+It is built using **Angular** and communicates with a **GraphQL backend** developed in Assignment 1.
+
+The application allows users to:
+
+- Register and log in
+- Manage employee records
+- Perform full CRUD operations
+- Upload employee profile images
+- Search employees by department or designation
+
+## Live Demo
+
+* **Frontend (Angular):** https://101485895-comp3133-assignment2-80tlrnpke.vercel.app/login
+* **Backend (GraphQL API):** https://comp3133-101485895-assignment1.onrender.com/graphql
+
+## Technologies Used
+
+- Angular
+- TypeScript
+- GraphQL (HTTP requests via HttpClient)
+- Bootstrap 5
+- RxJS
+- Cloudinary (image upload)
+
+## Features
+
+### Authentication
+
+- User Signup
+- User Login (username or email)
+- Session stored using localStorage
+- Logout functionality
+
+### Employee Management
+
+- View all employees in a table
+- Add new employee (with image upload)
+- View employee details
+- Update employee information
+- Delete employee
+
+### Search
+
+- Search employees by:
+  - Designation
+  - Department
+- Reset search to reload all employees
+
+### UI/UX
+
+- Responsive layout using Bootstrap
+- Form validation with error messages
+- Loading states for async operations
+
+## Setup Instructions
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/101485895/101485895_comp3133_assignment2.git
+cd 101485895_comp3133_assignment2
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Run the application
+
+```bash
+ng serve
+```
+
+Then open:
+
+```
+http://localhost:4200
+```
+
+## Backend Integration
+
+This frontend connects to the GraphQL backend:
+
+```
+https://comp3133-101485895-assignment1.onrender.com/graphql
+```
+
+Make sure the backend is running before testing locally.
