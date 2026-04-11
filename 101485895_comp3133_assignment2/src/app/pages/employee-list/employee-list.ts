@@ -54,6 +54,30 @@ export class EmployeeList implements OnInit {
     });
   }
 
+  deleteEmployee(employee: Employee): void {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete ${employee.first_name} ${employee.last_name}?`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.errorMessage = '';
+
+    this.employeeService.deleteEmployee(employee._id).subscribe({
+      next: () => {
+        this.employees = this.employees.filter((e) => e._id !== employee._id);
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Delete employee error:', error);
+        this.errorMessage = error.message || 'Failed to delete employee.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   logout(): void {
     this.sessionService.clear();
     this.router.navigate(['/login']);

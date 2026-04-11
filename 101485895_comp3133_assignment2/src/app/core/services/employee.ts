@@ -71,6 +71,14 @@ interface UpdateEmployeeResponse {
   };
 }
 
+interface DeleteEmployeeResponse {
+  deleteEmployeeById: {
+    success: boolean;
+    message: string;
+    employee: Employee | null;
+  };
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -289,5 +297,53 @@ export class EmployeeService {
       return result.employee;
     })
   );
-}
+  }
+  
+  deleteEmployee(id: string): Observable<Employee> {
+    const mutation = `
+      mutation DeleteEmployeeById($eid: ID!) {
+        deleteEmployeeById(eid: $eid) {
+          success
+          message
+          employee {
+            _id
+            first_name
+            last_name
+            email
+            gender
+            designation
+            salary
+            date_of_joining
+            department
+            employee_photo
+            created_at
+            updated_at
+          }
+        }
+      }
+    `;
+
+    return this.http.post<GraphQLResponse<DeleteEmployeeResponse>>(this.graphqlUrl, {
+      query: mutation,
+      variables: { eid: id }
+    }).pipe(
+      map((response) => {
+        if (response.errors?.length) {
+          throw new Error(response.errors[0].message);
+        }
+
+        const result = response.data?.deleteEmployeeById;
+
+        if (!result) {
+          throw new Error('Failed to delete employee.');
+        }
+
+        if (!result.success || !result.employee) {
+          throw new Error(result.message || 'Failed to delete employee.');
+        }
+
+        return result.employee;
+      })
+    );
+  }
 }
