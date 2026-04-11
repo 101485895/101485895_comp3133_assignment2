@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -22,7 +22,8 @@ export class Login {
     private fb: FormBuilder,
     private authService: Auth,
     private sessionService: Session,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {
     this.loginForm = this.fb.group({
       loginId: ['', [Validators.required]],
@@ -38,6 +39,7 @@ export class Login {
 
     this.errorMessage = '';
     this.isSubmitting = true;
+    this.cdr.detectChanges();
 
     const loginId = this.loginForm.value.loginId?.trim() || '';
     const password = this.loginForm.value.password || '';
@@ -50,11 +52,15 @@ export class Login {
       next: (user) => {
         this.sessionService.setUser(user);
         this.isSubmitting = false;
+        this.cdr.detectChanges();
         this.router.navigate(['/employees']);
       },
       error: (error) => {
+        console.error('Login error:', error);
+
         this.errorMessage = error.message || 'Login failed.';
         this.isSubmitting = false;
+        this.cdr.detectChanges();
       }
     });
   }

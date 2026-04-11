@@ -6,11 +6,9 @@
           <h2 class="mb-3 text-center">Login</h2>
           <p class="text-muted text-center mb-4">Sign in to manage employees.</p>
 
-          @if (errorMessage) {
-            <div class="alert alert-danger">
-              {{ errorMessage }}
-            </div>
-          }
+          <div *ngIf="errorMessage" class="alert alert-danger">
+            {{ errorMessage }}
+          </div>
 
           <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
             <div class="mb-3">
@@ -23,11 +21,9 @@
                 placeholder="Enter your username or email"
               />
 
-              @if (loginId?.touched && loginId?.invalid) {
-                <div class="text-danger small mt-1">
-                  Username or email is required.
-                </div>
-              }
+              <div *ngIf="loginId?.touched && loginId?.invalid" class="text-danger small mt-1">
+                Username or email is required.
+              </div>
             </div>
 
             <div class="mb-3">
@@ -40,17 +36,13 @@
                 placeholder="Enter your password"
               />
 
-              @if (password?.touched && password?.hasError('required')) {
-                <div class="text-danger small mt-1">
-                  Password is required.
-                </div>
-              }
+              <div *ngIf="password?.touched && password?.hasError('required')" class="text-danger small mt-1">
+                Password is required.
+              </div>
 
-              @if (password?.touched && password?.hasError('minlength')) {
-                <div class="text-danger small mt-1">
-                  Password must be at least 6 characters.
-                </div>
-              }
+              <div *ngIf="password?.touched && password?.hasError('minlength')" class="text-danger small mt-1">
+                Password must be at least 6 characters.
+              </div>
             </div>
 
             <button
