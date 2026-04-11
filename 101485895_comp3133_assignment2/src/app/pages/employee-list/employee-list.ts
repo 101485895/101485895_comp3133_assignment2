@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 
@@ -19,7 +19,8 @@ export class EmployeeList implements OnInit {
   constructor(
     private employeeService: EmployeeService,
     private sessionService: Session,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -41,12 +42,14 @@ export class EmployeeList implements OnInit {
 
         this.employees = employees;
         this.isLoading = false;
+        this.cdr.detectChanges();
       },
       error: (error) => {
         console.error('Error loading employees:', error);
 
         this.errorMessage = error.message || 'Failed to load employees.';
         this.isLoading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -55,5 +58,4 @@ export class EmployeeList implements OnInit {
     this.sessionService.clear();
     this.router.navigate(['/login']);
   }
-  
 }
