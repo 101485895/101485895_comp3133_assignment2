@@ -72,7 +72,7 @@ export class EmployeeAdd {
         first_name: formValue.first_name ?? '',
         last_name: formValue.last_name ?? '',
         email: (formValue.email ?? '').trim() || undefined,
-        gender: formValue.gender ?? undefined,
+        gender: (formValue.gender ?? '').trim() || undefined,
         designation: formValue.designation ?? '',
         salary: Number(formValue.salary),
         date_of_joining: formValue.date_of_joining ?? '',
