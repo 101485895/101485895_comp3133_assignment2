@@ -1,0 +1,122 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="mb-1">Add Employee</h2>
+      <p class="text-muted mb-0">Create a new employee record.</p>
+    </div>
+
+    <a routerLink="/employees" class="btn btn-outline-secondary">
+      Back to Employees
+    </a>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <div *ngIf="errorMessage" class="alert alert-danger">
+            {{ errorMessage }}
+          </div>
+
+          <div *ngIf="successMessage" class="alert alert-success">
+            {{ successMessage }}
+          </div>
+
+          <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="first_name" class="form-label">First Name</label>
+                <input id="first_name" type="text" class="form-control" formControlName="first_name" />
+                <div *ngIf="first_name?.touched && first_name?.hasError('required')" class="text-danger small mt-1">
+                  First name is required.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="last_name" class="form-label">Last Name</label>
+                <input id="last_name" type="text" class="form-control" formControlName="last_name" />
+                <div *ngIf="last_name?.touched && last_name?.hasError('required')" class="text-danger small mt-1">
+                  Last name is required.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" type="email" class="form-control" formControlName="email" />
+                <div *ngIf="email?.touched && email?.hasError('email')" class="text-danger small mt-1">
+                  Enter a valid email address.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="gender" class="form-label">Gender</label>
+                <select id="gender" class="form-select" formControlName="gender">
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="designation" class="form-label">Designation</label>
+                <input id="designation" type="text" class="form-control" formControlName="designation" />
+                <div *ngIf="designation?.touched && designation?.hasError('required')" class="text-danger small mt-1">
+                  Designation is required.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="salary" class="form-label">Salary</label>
+                <input id="salary" type="number" class="form-control" formControlName="salary" />
+                <div *ngIf="salary?.touched && salary?.hasError('required')" class="text-danger small mt-1">
+                  Salary is required.
+                </div>
+                <div *ngIf="salary?.touched && salary?.hasError('min')" class="text-danger small mt-1">
+                  Salary must be at least 1000.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="date_of_joining" class="form-label">Date of Joining</label>
+                <input id="date_of_joining" type="date" class="form-control" formControlName="date_of_joining" />
+                <div *ngIf="date_of_joining?.touched && date_of_joining?.hasError('required')" class="text-danger small mt-1">
+                  Date of joining is required.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="department" class="form-label">Department</label>
+                <input id="department" type="text" class="form-control" formControlName="department" />
+                <div *ngIf="department?.touched && department?.hasError('required')" class="text-danger small mt-1">
+                  Department is required.
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="employee_photo" class="form-label">Profile Picture</label>
+                <input
+                  id="employee_photo"
+                  type="file"
+                  class="form-control"
+                  accept="image/*"
+                  (change)="onFileSelected($event)"
+                />
+                <div *ngIf="selectedFileName" class="form-text">
+                  Selected file: {{ selectedFileName }}
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <a routerLink="/employees" class="btn btn-outline-secondary">Cancel</a>
+              <button type="submit" class="btn btn-success" [disabled]="isSubmitting">
+                {{ isSubmitting ? 'Saving...' : 'Save Employee' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

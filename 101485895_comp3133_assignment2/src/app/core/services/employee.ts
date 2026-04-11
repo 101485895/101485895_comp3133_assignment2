@@ -17,6 +17,18 @@ export interface Employee {
   updated_at?: string;
 }
 
+export interface AddEmployeeInput {
+  first_name: string;
+  last_name: string;
+  email?: string;
+  gender?: string;
+  designation: string;
+  salary: number;
+  date_of_joining: string;
+  department: string;
+  employee_photo?: string;
+}
+
 interface GraphQLResponse<T> {
   data?: T;
   errors?: { message: string }[];
@@ -24,6 +36,14 @@ interface GraphQLResponse<T> {
 
 interface GetAllEmployeesResponse {
   getAllEmployees: Employee[];
+}
+
+interface AddEmployeeResponse {
+  addNewEmployee: {
+    success: boolean;
+    message: string;
+    employee: Employee | null;
+  };
 }
 
 @Injectable({
@@ -68,4 +88,72 @@ export class EmployeeService {
       })
     );
   }
+
+  addEmployee(input: AddEmployeeInput): Observable<Employee> {
+  const mutation = `
+    mutation AddNewEmployee(
+      $first_name: String!
+      $last_name: String!
+      $email: String
+      $gender: String
+      $designation: String!
+      $salary: Float!
+      $date_of_joining: String!
+      $department: String!
+      $employee_photo: String
+    ) {
+      addNewEmployee(
+        first_name: $first_name
+        last_name: $last_name
+        email: $email
+        gender: $gender
+        designation: $designation
+        salary: $salary
+        date_of_joining: $date_of_joining
+        department: $department
+        employee_photo: $employee_photo
+      ) {
+        success
+        message
+        employee {
+          _id
+          first_name
+          last_name
+          email
+          gender
+          designation
+          salary
+          date_of_joining
+          department
+          employee_photo
+          created_at
+          updated_at
+        }
+      }
+    }
+  `;
+
+  return this.http.post<GraphQLResponse<AddEmployeeResponse>>(this.graphqlUrl, {
+    query: mutation,
+    variables: input
+  }).pipe(
+    map((response) => {
+      if (response.errors?.length) {
+        throw new Error(response.errors[0].message);
+      }
+
+      const result = response.data?.addNewEmployee;
+
+      if (!result) {
+        throw new Error('Failed to add employee.');
+      }
+
+      if (!result.success || !result.employee) {
+        throw new Error(result.message || 'Failed to add employee.');
+      }
+
+      return result.employee;
+    })
+  );
+}
 }
