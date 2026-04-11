@@ -79,6 +79,10 @@ interface DeleteEmployeeResponse {
   };
 }
 
+interface SearchEmployeesResponse {
+  searchEmployees: Employee[];
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -298,7 +302,7 @@ export class EmployeeService {
     })
   );
   }
-  
+
   deleteEmployee(id: string): Observable<Employee> {
     const mutation = `
       mutation DeleteEmployeeById($eid: ID!) {
@@ -343,6 +347,39 @@ export class EmployeeService {
         }
 
         return result.employee;
+      })
+    );
+  }
+  searchEmployees(filters: { designation?: string; department?: string }): Observable<Employee[]> {
+    const query = `
+      query SearchEmployees($designation: String, $department: String) {
+        searchEmployees(designation: $designation, department: $department) {
+          _id
+          first_name
+          last_name
+          email
+          gender
+          designation
+          salary
+          date_of_joining
+          department
+          employee_photo
+          created_at
+          updated_at
+        }
+      }
+    `;
+
+    return this.http.post<GraphQLResponse<SearchEmployeesResponse>>(this.graphqlUrl, {
+      query,
+      variables: filters
+    }).pipe(
+      map((response) => {
+        if (response.errors?.length) {
+          throw new Error(response.errors[0].message);
+        }
+
+        return response.data?.searchEmployees ?? [];
       })
     );
   }
