@@ -37,8 +37,8 @@ export class EmployeeAdd {
     this.employeeForm = this.fb.group({
       first_name: ['', [Validators.required]],
       last_name: ['', [Validators.required]],
-      email: ['', [Validators.email]],
-      gender: [''],
+      email: ['', [Validators.required, Validators.email]],
+      gender: ['', [Validators.required]],
       designation: ['', [Validators.required]],
       salary: [1000, [Validators.required, Validators.min(1000)]],
       date_of_joining: ['', [Validators.required]],
