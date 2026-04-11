@@ -96,7 +96,22 @@ export class EmployeeEdit implements OnInit {
   }
 
   formatDateForInput(dateValue: string): string {
-    const date = new Date(dateValue);
+    if (!dateValue) {
+      return '';
+    }
+
+    let date: Date;
+
+    if (/^\d+$/.test(dateValue)) {
+      date = new Date(Number(dateValue));
+    } else {
+      date = new Date(dateValue);
+    }
+
+    if (isNaN(date.getTime())) {
+      return '';
+    }
+
     const year = date.getFullYear();
     const month = `${date.getMonth() + 1}`.padStart(2, '0');
     const day = `${date.getDate()}`.padStart(2, '0');
@@ -113,8 +128,21 @@ export class EmployeeEdit implements OnInit {
   }
 
   onSubmit(): void {
-    if (this.employeeForm.invalid || !this.employeeId) {
+    if (!this.employeeId) {
+      this.errorMessage = 'Employee ID is missing.';
+      return;
+    }
+
+    if (this.employeeForm.invalid) {
       this.employeeForm.markAllAsTouched();
+
+      if (this.date_of_joining?.hasError('required')) {
+        this.errorMessage = 'Please pick a date of joining.';
+      } else {
+        this.errorMessage = 'Please fix the validation errors before submitting.';
+      }
+
+      this.cdr.detectChanges();
       return;
     }
 
