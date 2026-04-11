@@ -38,6 +38,10 @@ interface GetAllEmployeesResponse {
   getAllEmployees: Employee[];
 }
 
+interface GetEmployeeByIdResponse {
+  getEmployeeById: Employee | null;
+}
+
 interface AddEmployeeResponse {
   addNewEmployee: {
     success: boolean;
@@ -88,6 +92,46 @@ export class EmployeeService {
       })
     );
   }
+
+  getEmployeeById(id: string): Observable<Employee> {
+  const query = `
+    query GetEmployeeById($eid: ID!) {
+      getEmployeeById(eid: $eid) {
+        _id
+        first_name
+        last_name
+        email
+        gender
+        designation
+        salary
+        date_of_joining
+        department
+        employee_photo
+        created_at
+        updated_at
+      }
+    }
+  `;
+
+  return this.http.post<GraphQLResponse<GetEmployeeByIdResponse>>(this.graphqlUrl, {
+    query,
+    variables: { eid: id }
+  }).pipe(
+    map((response) => {
+      if (response.errors?.length) {
+        throw new Error(response.errors[0].message);
+      }
+
+      const employee = response.data?.getEmployeeById;
+
+      if (!employee) {
+        throw new Error('Employee not found.');
+      }
+
+      return employee;
+    })
+  );
+}
 
   addEmployee(input: AddEmployeeInput): Observable<Employee> {
   const mutation = `

@@ -12,6 +12,6 @@ export const routes: Routes = [
   { path: 'signup', component: Signup },
   { path: 'employees', component: EmployeeList },
   { path: 'employees/add', component: EmployeeAdd },
-  { path: '**', redirectTo: 'login' }
+  { path: '**', redirectTo: 'login' },
   { path: 'employees/:id', component: EmployeeDetail }
 ];

@@ -1,1 +1,98 @@
-<p>employee-detail works!</p>
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="mb-1">Employee Details</h2>
+      <p class="text-muted mb-0">View full employee information.</p>
+    </div>
+
+    <a routerLink="/employees" class="btn btn-outline-secondary">
+      Back to Employees
+    </a>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="text-center py-5">
+    <p class="mb-0">Loading employee details...</p>
+  </div>
+
+  <div *ngIf="!isLoading && employee" class="card shadow-sm">
+    <div class="card-body p-4">
+      <div class="row g-4 align-items-start">
+        <div class="col-md-4 text-center">
+          <img
+            *ngIf="employee.employee_photo; else noPhoto"
+            [src]="employee.employee_photo"
+            [alt]="employee.first_name"
+            class="detail-photo mb-3"
+          />
+
+          <ng-template #noPhoto>
+            <div class="detail-photo placeholder-photo mx-auto mb-3">
+              N/A
+            </div>
+          </ng-template>
+
+          <h4 class="mb-1">{{ employee.first_name }} {{ employee.last_name }}</h4>
+          <p class="text-muted mb-0">{{ employee.designation }}</p>
+        </div>
+
+        <div class="col-md-8">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="text-muted small">First Name</label>
+              <div class="fw-semibold">{{ employee.first_name }}</div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small">Last Name</label>
+              <div class="fw-semibold">{{ employee.last_name }}</div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small">Email</label>
+              <div class="fw-semibold">{{ employee.email || '—' }}</div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small">Gender</label>
+              <div class="fw-semibold">{{ employee.gender || '—' }}</div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small">Designation</label>
+              <div class="fw-semibold">{{ employee.designation }}</div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small">Department</label>
+              <div class="fw-semibold">{{ employee.department }}</div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small">Salary</label>
+              <div class="fw-semibold">${{ employee.salary }}</div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small">Date of Joining</label>
+              <div class="fw-semibold">{{ employee.date_of_joining | date:'mediumDate' }}</div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small">Created At</label>
+              <div class="fw-semibold">{{ employee.created_at | date:'medium' }}</div>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="text-muted small">Updated At</label>
+              <div class="fw-semibold">{{ employee.updated_at | date:'medium' }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -27,15 +27,15 @@
         <table class="table table-hover align-middle mb-0">
           <thead class="table-light">
             <tr>
-              <th>Photo</th>
-              <th>First Name</th>
-              <th>Last Name</th>
-              <th>Email</th>
-              <th>Designation</th>
-              <th>Department</th>
-              <th>Salary</th>
-              <th>Date Joined</th>
-              <th>Actions</th>
+                <th>Photo</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Designation</th>
+                <th>Department</th>
+                <th>Salary</th>
+                <th>Date Joined</th>
+                <th>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -67,9 +67,9 @@
               <td>{{ employee.date_of_joining | date:'mediumDate' }}</td>
               <td>
                 <div class="d-flex gap-2 flex-wrap">
-                  <button class="btn btn-sm btn-info text-white" disabled>
-                    View
-                  </button>
+                    <a [routerLink]="['/employees', employee._id]" class="btn btn-sm btn-info text-white">
+                        View
+                    </a>
                   <button class="btn btn-sm btn-warning text-dark" disabled>
                     Update
                   </button>
