@@ -3,6 +3,8 @@ import { Login } from './pages/login/login';
 import { Signup } from './pages/signup/signup';
 import { EmployeeList } from './pages/employee-list/employee-list';
 import { EmployeeAdd } from './pages/employee-add/employee-add';
+import { EmployeeDetail } from './pages/employee-detail/employee-detail';
+
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -11,4 +13,5 @@ export const routes: Routes = [
   { path: 'employees', component: EmployeeList },
   { path: 'employees/add', component: EmployeeAdd },
   { path: '**', redirectTo: 'login' }
+  { path: 'employees/:id', component: EmployeeDetail }
 ];
